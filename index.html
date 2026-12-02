@@ -309,8 +309,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
       <div class="lab">d'heures supplémentaires ce mois-ci</div>
       <div class="meter" id="hMeter" aria-hidden="true"></div>
       <div class="split" id="hSplit"></div>
-      <div class="stats" id="hStats"></div>
-      <div class="bars" id="hBars" role="img"></div>
+      <div class="bars" id="hBars" role="img" style="margin-top:20px"></div>
       <div class="ticks" id="hTicks"></div>
     </section>
 
@@ -561,8 +560,6 @@ function renderHome() {
   const gT = sum(inM.filter(isG));
   $('#hMeter').innerHTML = tot ? `<i class="n" style="flex:${tot - gT}"></i><i class="g" style="flex:${gT}"></i>` : '';
   $('#hSplit').innerHTML = splitHTML(inM);
-  const st = [[fmt(sum(inM.filter(e => e.date === t))), 'Aujourd\'hui'], [String(new Set(inM.map(e => e.date)).size), 'Jours concernés'], [fmt(sum(all.filter(e => mk(e.date) === pm))), cap(F({month: 'long'}).format(pd(pm)))]];
-  $('#hStats').innerHTML = st.map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
   const [y, m] = cm.split('-').map(Number), dim = new Date(y, m, 0).getDate(), td = Number(t.slice(8));
   const per = Array(dim).fill(0), perG = Array(dim).fill(0);
   inM.forEach(e => { const i = Number(e.date.slice(8)) - 1; per[i] += e.min; if (isG(e)) perG[i] += e.min; });
@@ -1531,7 +1528,7 @@ document.addEventListener('touchmove', ev => { if (ev.touches.length > 1 || (ev.
 /* Le double-toucher est déjà neutralisé par touch-action: manipulation (sans bloquer les touchers rapides sur les boutons) */
 
 /* Version affichée dans Paramètres → Données, pour vérifier que la dernière mise à jour est bien chargée */
-const APP_VERSION = '2026-12-02 · 40';
+const APP_VERSION = '2026-12-02 · 41';
 $('#appVer').textContent = `Version ${APP_VERSION}`;
 
 /* ---------- Démarrage ---------- */
