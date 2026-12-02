@@ -335,9 +335,9 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
       <div class="c"><div class="lab" id="mName"></div><div class="t" id="mTot"></div><div class="lab" id="mCount"></div><div class="split" id="mSplit"></div></div>
       <button class="round" id="next" type="button" aria-label="Mois suivant"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
     </div>
+    <div class="strip" id="strip" aria-label="Mois"></div>
     <button class="export glass" id="exportBtn" type="button"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14l3 3 3-3"/></svg>Exporter le mois en PDF</button>
     <div class="seg glass" id="seg" role="group" aria-label="Filtrer par type d'heures"><button type="button" data-f="all">Tout</button><button type="button" data-f="normal"><i class="dot n"></i>Normales</button><button type="button" data-f="garde"><i class="dot g"></i>Garde</button></div>
-    <div class="strip" id="strip" aria-label="Mois"></div>
     <div id="groups"></div>
   </div>
 
@@ -1519,7 +1519,7 @@ document.addEventListener('touchmove', ev => { if (ev.touches.length > 1 || (ev.
 /* Le double-toucher est déjà neutralisé par touch-action: manipulation (sans bloquer les touchers rapides sur les boutons) */
 
 /* Version affichée dans Paramètres → Données, pour vérifier que la dernière mise à jour est bien chargée */
-const APP_VERSION = '2026-11-28 · 38';
+const APP_VERSION = '2026-12-02 · 39';
 $('#appVer').textContent = `Version ${APP_VERSION}`;
 
 /* ---------- Démarrage ---------- */
