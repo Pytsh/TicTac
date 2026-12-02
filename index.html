@@ -347,6 +347,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
       <div class="c"><div class="lab" id="sName"></div><div class="t" id="sTot"></div><div class="lab">Prime nette estimée</div><p class="hint warn" id="sHint" hidden></p></div>
       <button class="round" id="sNextM" type="button" aria-label="Mois suivant"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
     </div>
+    <div class="strip" id="sStrip" aria-label="Mois"></div>
     <div class="pay">
       <section class="card glass" aria-labelledby="pNTitle">
         <div class="ph"><i class="dot n"></i><h2 id="pNTitle">Heures normales</h2></div>
@@ -637,8 +638,18 @@ $('#rTr').addEventListener('input', () => {
   paintTrajet(); if ($('#scrim').classList.contains('open')) paint();
 });
 $('#rTr').addEventListener('blur', paintTrajet);
+/* Prime nette d'un mois (même calcul que la carte du haut) */
+function monthNet(k) {
+  const inM = [...items.values()].filter(e => mk(e.date) === k), cents = x => Math.round(x * 100) / 100;
+  const gMin = sum(inM.filter(isG)), nMin = sum(inM) - gMin, brutG = cents((gMin + trMin(inM)) / 60 * (rates.rg ?? 0));
+  return cents(nMin / 60 * (rates.rn ?? 0)) + cents(brutG - cents(brutG * (rates.tx ?? 0) / 100));
+}
 function renderStats() {
   const cm = mk(today()); if (sm > cm) sm = cm;
+  /* Bande des mois, comme dans l'Historique */
+  const months = [...new Set([cm, sm, ...[...items.values()].map(e => mk(e.date))])].sort().reverse();
+  $('#sStrip').innerHTML = months.map(k => `<button class="chip${k === sm ? ' sel' : ''}" type="button" data-smonth="${esc(k)}" aria-pressed="${k === sm}">${esc(mShort(k))}<small>${esc(eur.format(monthNet(k)))}</small></button>`).join('');
+  const ssel = $('#sStrip .sel'); if (ssel && document.body.dataset.view === 'stats') ssel.scrollIntoView({block: 'nearest', inline: 'nearest'});
   const inM = [...items.values()].filter(e => mk(e.date) === sm);
   const gMin = sum(inM.filter(isG)), nMin = sum(inM) - gMin;
   const rn = rates.rn ?? 0, rg = rates.rg ?? 0, tx = rates.tx ?? 0;
@@ -902,6 +913,7 @@ document.addEventListener('click', ev => {
   else if (ds.edit) { const e = items.get(ds.edit); if (e) openSheet(e); }
   else if (ds.del) remove(ds.del);
   else if (ds.month) { hm = ds.month; renderHist(); }
+  else if (ds.smonth) { sm = ds.smonth; renderStats(); }
   else if (ds.kind) { fKind = ds.kind; paintF(); }
   else if (ds.now) { $('#' + ds.now).value = nowHM(); paintClr(); }
   else if (ds.clr) { $('#' + ds.clr).value = ''; paintClr(); }
@@ -1519,7 +1531,7 @@ document.addEventListener('touchmove', ev => { if (ev.touches.length > 1 || (ev.
 /* Le double-toucher est déjà neutralisé par touch-action: manipulation (sans bloquer les touchers rapides sur les boutons) */
 
 /* Version affichée dans Paramètres → Données, pour vérifier que la dernière mise à jour est bien chargée */
-const APP_VERSION = '2026-12-02 · 39';
+const APP_VERSION = '2026-12-02 · 40';
 $('#appVer').textContent = `Version ${APP_VERSION}`;
 
 /* ---------- Démarrage ---------- */
